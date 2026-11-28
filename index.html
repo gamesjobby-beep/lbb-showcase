@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Keep It Right Showcase</title>
+<script>(function(){function p(){return innerWidth<=820&&innerHeight>innerWidth}if(p()){location.replace("mobile.html"+location.search)}addEventListener("resize",function(){if(p())location.replace("mobile.html"+location.search)})})();</script>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Fraunces:ital,opsz,wght@1,9..144,500&family=Inter:wght@500;700&display=swap" rel="stylesheet">
 <style>
 @font-face{font-family:"Maca";src:url("Maca-Bold.ttf");font-weight:700}
@@ -110,12 +111,16 @@ h2.big{position:absolute;left:70px;top:100px;font-size:84px;line-height:1;white-
 /* S7 close */
 #s7 .big{position:absolute;left:0;right:0;top:64px;text-align:center;font-size:200px;line-height:1.0;color:var(--cream)}
 #s7 .big span{display:block;color:var(--ice);margin-top:-6px}
-#s7 .cta{position:absolute;left:0;right:0;top:500px;text-align:center}
+#s7 .cta{position:absolute;left:0;right:0;top:540px;text-align:center}
 #s7 .fb{margin-top:26px;font:500 15px/1.7 "Inter",Arial,sans-serif;color:#F4EFE6;opacity:.92}
 #s7 .fb a{color:#F4EFE6;font-weight:700;text-decoration:underline;text-underline-offset:3px}
 #s7 .fb span{font-weight:700;letter-spacing:.04em}
 #s7 .cta b{display:inline-block;background:var(--cream);color:var(--red);font:700 20px Inter;letter-spacing:.08em;padding:18px 40px;border-radius:99px;box-shadow:0 8px 0 var(--red-deep);animation:pulse 2s ease-in-out infinite}
 @keyframes pulse{50%{transform:translateY(-4px) scale(1.04)}}
+#s7 .lt{display:inline-block;font:400 70px "Anton",Impact,sans-serif;text-transform:uppercase;color:#F4EFE6;text-decoration:none;letter-spacing:.05em;animation:ltbob 1.8s ease-in-out infinite}
+#s7 .lt i{display:inline-block;font-style:normal;margin-left:16px;color:#B2CDD1;animation:ltarr 1.2s ease-in-out infinite}
+@keyframes ltbob{50%{transform:translateY(-10px)}}
+@keyframes ltarr{50%{transform:translateX(16px)}}
 .conf{position:absolute;width:12px;height:12px;border-radius:2px;top:-20px;opacity:0}
 .on .conf{animation:fall 3.5s linear infinite}
 @keyframes fall{0%{opacity:1;transform:translateY(0) rotate(0)}100%{opacity:1;transform:translateY(780px) rotate(720deg)}}
@@ -203,7 +208,7 @@ h2.big{position:absolute;left:70px;top:100px;font-size:84px;line-height:1;white-
     <img class="logo" src="lil_blue_t.png" style="width:96px" alt="">
     <div id="conf"></div>
     <div class="big anton pop">keep it<span>yours.</span></div>
-    <div class="cta pop d4"><a href="mailto:games.jobby@gmail.com?subject=Re%3A%20keep%20it%20right.&body=Hi%2C%20I%20just%20went%20through%20the%20showcase%20and%20I%20am%20interested.%20Let%27s%20talk!" style="text-decoration:none"><b>LET'S TALK &nbsp;→</b></a><div class="fb">button not opening? <a href="https://mail.google.com/mail/?view=cm&fs=1&to=games.jobby%40gmail.com&su=Re%3A%20keep%20it%20right.&body=Hi%2C%20I%20just%20went%20through%20the%20showcase%20and%20I%20am%20interested.%20Let%27s%20talk!" target="_blank" rel="noopener">open in Gmail</a> · <a href="#" id="cp">copy my address</a><br><span>games.jobby@gmail.com</span></div></div>
+    <div class="cta pop d4"><a class="lt" href="mailto:games.jobby@gmail.com?subject=Re%3A%20keep%20it%20right.&body=Hi%2C%20I%20just%20went%20through%20the%20showcase%20and%20I%20am%20interested.%20Let%27s%20talk!">let's talk <i>→</i></a></div>
   </div>
 
   <div id="hud"></div>
@@ -244,7 +249,7 @@ h2.big{position:absolute;left:70px;top:100px;font-size:84px;line-height:1;white-
     if(e.key==='ArrowLeft')show(i-1);
   });
   st.addEventListener('click',function(e){if(e.target.closest('#nextbtn,a'))return;var r=st.getBoundingClientRect();(e.clientX-r.left<r.width*.25)?show(i-1):show(i+1)});
-  var cp=document.getElementById('cp');cp.addEventListener('click',function(e){e.preventDefault();var t='games.jobby@gmail.com',done=function(){cp.textContent='copied!';setTimeout(function(){cp.textContent='copy my address'},1800)};if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done,done)}else{var i2=document.createElement('input');i2.value=t;document.body.appendChild(i2);i2.select();try{document.execCommand('copy')}catch(x){}document.body.removeChild(i2);done()}});
+  var cp=document.getElementById('cp');if(cp)cp.addEventListener('click',function(e){e.preventDefault();var t='games.jobby@gmail.com',done=function(){cp.textContent='copied!';setTimeout(function(){cp.textContent='copy my address'},1800)};if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done,done)}else{var i2=document.createElement('input');i2.value=t;document.body.appendChild(i2);i2.select();try{document.execCommand('copy')}catch(x){}document.body.removeChild(i2);done()}});
   upd();
   var q=location.search.match(/slide=(\d+)/);if(q){sl[0].classList.remove('on');i=+q[1]-1;sl[i].classList.add('on');upd()}
 })();
