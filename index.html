@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Keep It Right Showcase</title>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Fraunces:ital,opsz,wght@1,9..144,500&family=Inter:wght@500;700&display=swap" rel="stylesheet">
+<style>
+@font-face{font-family:"Maca";src:url("Maca-Bold.ttf");font-weight:700}
+:root{--red:#C41F27;--red-deep:#8F1219;--ice:#B2CDD1;--cream:#F4EFE6;--ink:#1E1E1E}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:#0f0f0f;overflow:hidden;font-family:"Inter",Arial,sans-serif;color:var(--cream)}
+#wrap{position:fixed;inset:0;display:grid;place-items:center}
+#stage{position:relative;width:1280px;height:720px;transform-origin:center;overflow:hidden;background:var(--red);flex:none}
+/* film grain: visible but low opacity */
+.slide::before{content:"";position:absolute;inset:0;background:url("noise.png") repeat;background-size:256px 256px;opacity:.30;mix-blend-mode:overlay;pointer-events:none;z-index:0}
+.anton{font-family:"Anton",Impact,sans-serif;font-weight:400;text-transform:uppercase}
+.serif{font-family:"Fraunces",Georgia,serif;font-style:italic;font-weight:500}
+.hand{font-family:"Maca",cursive;font-weight:700}
+
+.slide{position:absolute;inset:0;visibility:hidden;overflow:hidden}
+.slide.on{visibility:visible}
+.red{background:radial-gradient(90% 90% at 50% 40%,#E5323A,var(--red) 55%,var(--red-deep))}
+.cream{background:var(--cream);color:var(--ink)}
+.ice{background:var(--ice);color:var(--ink)}
+.dark{background:var(--ink)}
+.logo{position:absolute;right:56px;top:34px;z-index:60}
+
+#wipe{position:absolute;inset:0;background:var(--cream);z-index:80;transform:translateX(-101%);pointer-events:none}
+#wipe.go{animation:wp .9s cubic-bezier(.7,0,.2,1)}
+@keyframes wp{0%{transform:translateX(-101%)}45%{transform:translateX(0)}55%{transform:translateX(0)}100%{transform:translateX(101%)}}
+
+#prog{position:absolute;left:0;top:0;height:6px;background:var(--cream);z-index:95;transition:width .6s}
+#hud{position:absolute;left:70px;bottom:44px;z-index:95;display:flex;gap:8px;align-items:center}
+#hud i{width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,.45);transition:.3s;mix-blend-mode:difference}
+#hud i.a{width:30px;border-radius:6px;background:#fff}
+#nextbtn{position:absolute;right:70px;bottom:30px;z-index:95;border:0;cursor:pointer;display:flex;align-items:center;gap:12px;background:var(--cream);color:var(--red);font:700 14px "Inter";letter-spacing:.14em;text-transform:uppercase;padding:14px 22px;border-radius:99px;box-shadow:0 6px 0 var(--red-deep);animation:nudge 1.6s ease-in-out infinite}
+#nextbtn span{font-size:20px}
+@keyframes nudge{50%{transform:translateX(7px)}}
+
+.eyebrow{position:absolute;left:70px;top:64px;font:700 13px "Inter";letter-spacing:.26em;text-transform:uppercase;opacity:.75}
+h2.big{position:absolute;left:70px;top:100px;font-size:84px;line-height:1;white-space:nowrap}
+.pop{opacity:0;transform:translateY(40px)}
+.on .pop{animation:pop .8s cubic-bezier(.2,.8,.2,1) forwards}
+@keyframes pop{to{opacity:1;transform:none}}
+.on .d1{animation-delay:.15s}.on .d2{animation-delay:.3s}.on .d3{animation-delay:.45s}.on .d4{animation-delay:.6s}.on .d5{animation-delay:.75s}.on .d6{animation-delay:.9s}
+.ribbon{position:absolute;left:-40px;right:-40px;overflow:hidden;white-space:nowrap;font-size:32px;padding:11px 0;transform:rotate(-2deg);z-index:5}
+.ribbon div{display:inline-block;animation:slide 22s linear infinite}
+@keyframes slide{to{transform:translateX(-50%)}}
+
+/* S1 cover */
+#s1 .k{position:absolute;left:70px;top:70px;font-size:176px;line-height:.98;color:var(--cream)}
+#s1 .ch{display:inline-block;transform:translateY(120%) rotate(8deg);opacity:0}
+.on#s1 .ch{animation:ch .7s cubic-bezier(.2,.9,.2,1) forwards}
+@keyframes ch{to{transform:none;opacity:1}}
+#s1 .tag{position:absolute;left:74px;top:448px;font-size:28px;line-height:1.3;width:560px}
+#s1 .bw{position:absolute;left:0;top:0;width:1280px;height:720px;pointer-events:none}
+#s1 .b{position:absolute;left:639px;top:-133px;width:620px;height:auto;opacity:0;-webkit-mask-image:radial-gradient(closest-side,#000 78%,transparent);mask-image:radial-gradient(closest-side,#000 78%,transparent)}
+.on#s1 .b{animation:rise 1.2s .5s cubic-bezier(.2,.8,.2,1) forwards,flo 5s 1.7s ease-in-out infinite}
+@keyframes rise{from{transform:translateY(120px) scale(.85);opacity:0}to{transform:none;opacity:1}}
+@keyframes flo{50%{transform:translateY(-10px) rotate(-1deg)}}
+#s1 .ribbon{bottom:92px;background:var(--cream);color:var(--red)}
+
+/* S2 idea */
+.step{position:absolute;top:232px;width:330px;height:386px;border-radius:26px;background:var(--ink);color:var(--cream);overflow:hidden;box-shadow:0 20px 40px rgba(0,0,0,.25)}
+.step .im{position:relative;width:100%;height:230px;overflow:hidden;background:#222;display:grid;place-items:center}
+.step .im>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.step .im.col{background:var(--red)}
+.step .im.col img.m{position:absolute;inset:auto;width:112px;height:auto;border:3px solid var(--cream);border-radius:10px;box-shadow:0 8px 16px rgba(0,0,0,.35)}
+.step .tx{padding:20px 24px 0}
+.step h3{font-size:40px;line-height:1.1;font-weight:400}
+.step p{font-size:15px;margin-top:8px;opacity:.85;line-height:1.4}
+.step .pill{position:absolute;top:14px;left:14px;z-index:3;background:var(--red);color:#fff;font:700 12px Inter;letter-spacing:.14em;padding:6px 12px;border-radius:99px}
+.arrow{position:absolute;top:330px;font-size:64px;line-height:1;color:var(--red);width:60px;text-align:center}
+.on .arrow{animation:pop .8s forwards,arr 1s 1s ease-in-out infinite}
+@keyframes arr{50%{transform:translateX(10px)}}
+
+/* S3 pairs */
+.pair{position:absolute;top:268px;width:350px;display:flex;gap:10px}
+.ph{position:relative;width:170px;height:212px;border-radius:16px;overflow:hidden;background:#222;box-shadow:0 18px 34px rgba(0,0,0,.35)}
+.ph img{width:100%;height:100%;object-fit:cover;display:block}
+.lab{position:absolute;top:10px;left:10px;font:700 10px Inter;letter-spacing:.16em;text-transform:uppercase;padding:5px 9px;border-radius:99px;background:rgba(0,0,0,.65);color:#fff}
+.lab.af{background:var(--red)}
+.cap3{position:absolute;top:500px;width:350px;text-align:center;font-size:30px;color:var(--cream)}
+
+/* S4 set */
+.card4{position:absolute;border-radius:16px;overflow:hidden;border:4px solid var(--cream);box-shadow:0 22px 40px rgba(0,0,0,.35);opacity:0;transform:translateY(300px) rotate(0)}
+.card4 img{display:block;width:100%}
+.on .card4{animation:deal .9s cubic-bezier(.2,.9,.2,1) forwards}
+@keyframes deal{to{opacity:1;transform:translateY(0) rotate(var(--r))}}
+.lbl4{position:absolute;text-align:center;font:700 13px Inter;letter-spacing:.18em;text-transform:uppercase}
+.lbl4 b{display:inline-block;background:var(--ink);color:var(--ice);padding:9px 14px;border-radius:99px;font-weight:700}
+
+/* S5 phones */
+.phone{position:absolute;top:120px;width:230px;height:470px;border-radius:36px;background:#000;border:6px solid #111;box-shadow:0 0 0 3px #333,0 30px 60px rgba(0,0,0,.5);overflow:hidden;opacity:0;transform:translateY(80px)}
+.phone video{width:100%;height:100%;object-fit:cover;display:block}
+.on .phone{animation:pop .8s cubic-bezier(.2,.8,.2,1) forwards}
+.mv{position:absolute;left:70px;font-size:50px;line-height:1;color:var(--cream)}
+.mv small{display:block;font:700 13px Inter;letter-spacing:.2em;color:var(--ice);margin-top:8px}
+
+/* S6 look */
+.sw{position:absolute;top:150px;width:150px;height:330px;border-radius:75px;transform:scaleY(0);transform-origin:bottom}
+.on .sw{animation:grow .9s cubic-bezier(.2,.9,.2,1) forwards}
+@keyframes grow{to{transform:scaleY(1)}}
+.swl{position:absolute;top:500px;width:150px;text-align:center;font:700 13px Inter;letter-spacing:.16em;text-transform:uppercase;color:var(--ink)}
+#rot{display:inline-block;transition:opacity .2s}
+
+/* S7 close */
+#s7 .big{position:absolute;left:0;right:0;top:96px;text-align:center;font-size:220px;line-height:1.0;color:var(--cream)}
+#s7 .big span{display:block;color:var(--ice);margin-top:-6px}
+#s7 .cta{position:absolute;left:0;right:0;top:586px;text-align:center}
+#s7 .cta b{display:inline-block;background:var(--cream);color:var(--red);font:700 20px Inter;letter-spacing:.08em;padding:18px 40px;border-radius:99px;box-shadow:0 8px 0 var(--red-deep);animation:pulse 2s ease-in-out infinite}
+@keyframes pulse{50%{transform:translateY(-4px) scale(1.04)}}
+.conf{position:absolute;width:12px;height:12px;border-radius:2px;top:-20px;opacity:0}
+.on .conf{animation:fall 3.5s linear infinite}
+@keyframes fall{0%{opacity:1;transform:translateY(0) rotate(0)}100%{opacity:1;transform:translateY(780px) rotate(720deg)}}
+</style>
+</head>
+<body>
+<div id="wrap"><div id="stage">
+  <div id="prog"></div>
+  <div id="wipe"></div>
+
+  <!-- 1 : red bg, ice square logo -->
+  <div class="slide red on" id="s1" data-next="Here's the idea">
+    <img class="logo" src="logo_tile.png" style="width:78px;border-radius:6px" alt="">
+    <div class="k anton" id="k1"></div>
+    <div class="tag serif">your burgers already do the talking.<br>let's make your feed do it too.</div>
+    <div class="bw"><img class="b" src="dd_after.jpg" alt=""></div>
+    <div class="ribbon anton"><div>keep it right ✦ keep it classic ✦ keep it yours ✦ keep it special ✦ keep it simple ✦ keep it right ✦ keep it classic ✦ keep it yours ✦ keep it special ✦ keep it simple ✦ </div></div>
+  </div>
+
+  <!-- 2 : cream bg, red square logo -->
+  <div class="slide cream" id="s2" data-next="Watch the light change">
+    <img class="logo" src="logo_red_tile.png" style="width:78px;border-radius:6px" alt="">
+    <div class="eyebrow" style="color:var(--red)">01 · the idea</div>
+    <h2 class="big anton pop">one photo. <span style="color:var(--red)">a whole feed.</span></h2>
+    <div class="step pop d2" style="left:70px"><span class="pill">PHOTO</span><div class="im"><img src="dd_before.jpg" style="object-position:55% 50%" alt=""></div><div class="tx"><h3 class="anton">your photo</h3><p>A real shot from your own kitchen.</p></div></div>
+    <div class="arrow pop d3" style="left:405px">→</div>
+    <div class="step pop d4" style="left:475px"><span class="pill">STUDIO</span><div class="im"><img src="dd_after.jpg" style="object-position:50% 46%" alt=""></div><div class="tx"><h3 class="anton">re-lit</h3><p>Same burger, clean stage, your red.</p></div></div>
+    <div class="arrow pop d5" style="left:810px">→</div>
+    <div class="step pop d6" style="left:880px"><span class="pill">EVERYWHERE</span><div class="im col"><img class="m" src="dd_teaser.jpg" style="transform:translateX(-82px) rotate(-8deg)" alt=""><img class="m" src="fo_upsell.jpg" style="transform:translateX(82px) rotate(8deg)" alt=""><img class="m" src="cb_upsell.jpg" style="z-index:2" alt=""></div><div class="tx"><h3 class="anton">five posts</h3><p>Posts, stories and a reel. All ready.</p></div></div>
+  </div>
+
+  <!-- 3 : red bg, ice letters logo -->
+  <div class="slide red" id="s3" data-next="One photo, five posts">
+    <img class="logo" src="logo_blue.png" style="width:128px" alt="">
+    <div class="eyebrow">02 · before &amp; after</div>
+    <h2 class="big anton pop">same burger. <span style="color:var(--ice)">new light.</span></h2>
+    <div class="pair pop d2" style="left:70px"><div class="ph"><img src="dd_before.jpg" alt=""><span class="lab">before</span></div><div class="ph"><img src="dd_after.jpg" alt=""><span class="lab af">after</span></div></div>
+    <div class="pair pop d3" style="left:465px"><div class="ph"><img src="cb_before.jpg" alt=""><span class="lab">before</span></div><div class="ph"><img src="cb_after.jpg" alt=""><span class="lab af">after</span></div></div>
+    <div class="pair pop d4" style="left:860px"><div class="ph"><img src="fo_before.jpg" alt=""><span class="lab">before</span></div><div class="ph"><img src="fo_after.jpg" alt=""><span class="lab af">after</span></div></div>
+    <div class="cap3 hand pop d5" style="left:70px">the double down</div>
+    <div class="cap3 hand pop d5" style="left:465px">the chicken burger</div>
+    <div class="cap3 hand pop d5" style="left:860px">the french-o</div>
+  </div>
+
+  <!-- 4 : ice bg, red letters logo -->
+  <div class="slide ice" id="s4" data-next="Now see it move">
+    <img class="logo" src="logo_red_t.png" style="width:128px" alt="">
+    <div class="eyebrow" style="color:var(--red)">03 · the set</div>
+    <h2 class="big anton pop" style="color:var(--ink)">built from <span style="color:var(--red)">one photo.</span></h2>
+    <div class="card4" style="left:70px;top:303px;width:230px;--r:-4deg;animation-delay:.3s"><img src="dd_teaser.jpg" alt=""></div>
+    <div class="card4" style="left:370px;top:303px;width:230px;--r:3deg;animation-delay:.55s"><img src="cb_upsell.jpg" alt=""></div>
+    <div class="card4" style="left:670px;top:303px;width:230px;--r:-3deg;animation-delay:.8s"><img src="fo_upsell.jpg" alt=""></div>
+    <div class="card4" style="left:970px;top:291px;width:168px;--r:4deg;animation-delay:1.05s"><img src="fo_story.jpg" alt=""></div>
+    <div class="lbl4 pop d4" style="left:70px;width:230px;top:248px"><b>teaser post</b></div>
+    <div class="lbl4 pop d4" style="left:370px;width:230px;top:248px"><b>upsell post</b></div>
+    <div class="lbl4 pop d5" style="left:670px;width:230px;top:248px"><b>story</b></div>
+    <div class="lbl4 pop d6" style="left:944px;width:220px;top:236px"><b>+ video &amp; reel</b></div>
+  </div>
+
+  <!-- 5 : dark bg, ice square lil logo -->
+  <div class="slide dark" id="s5" data-next="The look, kept simple">
+    <img class="logo" src="lil_blue.png" style="width:70px;border-radius:6px" alt="">
+    <div class="eyebrow" style="color:var(--ice)">04 · real movement</div>
+    <div class="mv anton pop" style="top:170px">push-in<small>CLOSE AND JUICY</small></div>
+    <div class="mv anton pop d2" style="top:310px">orbit<small>ALL THE WAY AROUND</small></div>
+    <div class="mv anton pop d3" style="top:450px">low glide<small>LIKE YOU'RE THERE</small></div>
+    <div class="phone" style="left:440px;animation-delay:.3s"><video src="dd.mp4" muted loop playsinline preload="auto"></video></div>
+    <div class="phone" style="left:710px;top:90px;animation-delay:.55s"><video src="cb.mp4" muted loop playsinline preload="auto"></video></div>
+    <div class="phone" style="left:980px;animation-delay:.8s"><video src="fo.mp4" muted loop playsinline preload="auto"></video></div>
+  </div>
+
+  <!-- 6 : cream bg, red square lil logo -->
+  <div class="slide cream" id="s6" data-next="Last stop">
+    <img class="logo" src="lil_red.png" style="width:70px;border-radius:6px" alt="">
+    <div class="eyebrow" style="color:var(--red)">05 · the look</div>
+    <div class="sw" style="left:70px;background:var(--red);animation-delay:.2s"></div><div class="swl" style="left:70px">red</div>
+    <div class="sw" style="left:250px;background:var(--ice);animation-delay:.4s"></div><div class="swl" style="left:250px">ice</div>
+    <div class="sw" style="left:430px;background:var(--ink);animation-delay:.6s"></div><div class="swl" style="left:430px">ink</div>
+    <div class="anton pop d3" style="position:absolute;left:660px;top:170px;font-size:120px;line-height:1;color:var(--ink)">keep it<br><span id="rot" style="color:var(--red)">right.</span></div>
+    <div class="hand pop d5" style="position:absolute;left:660px;top:470px;font-size:32px;color:var(--ink);width:540px;line-height:1.35">your colours, your logo, your voice.<br>every post is unmistakably little big burger.</div>
+  </div>
+
+  <!-- 7 : red bg, ice transparent lil logo -->
+  <div class="slide red" id="s7" data-next="">
+    <img class="logo" src="lil_blue_t.png" style="width:96px" alt="">
+    <div id="conf"></div>
+    <div class="big anton pop">keep it<span>yours.</span></div>
+    <div class="cta pop d4"><b>LET'S TALK &nbsp;→</b></div>
+  </div>
+
+  <div id="hud"></div>
+  <button id="nextbtn"><b id="nt">NEXT</b><span>→</span></button>
+</div></div>
+<script>
+(function(){
+  var st=document.getElementById('stage'),sl=[].slice.call(document.querySelectorAll('.slide')),i=0,busy=false;
+  function fit(){var s=Math.min(innerWidth/1280,innerHeight/720);st.style.transform='scale('+s+')'}
+  addEventListener('resize',fit);fit();
+  var k=document.getElementById('k1'),n=0;
+  [['keep it',''],['right.','x']].forEach(function(l){var d=document.createElement('div');if(l[1])d.style.color='var(--ice)';l[0].split('').forEach(function(c){var s=document.createElement('span');s.className='ch';s.style.animationDelay=(n++*.05)+'s';s.innerHTML=c==' '?'&nbsp;':c;d.appendChild(s)});k.appendChild(d)});
+  var h=document.getElementById('hud');sl.forEach(function(){h.appendChild(document.createElement('i'))});
+  var cf=document.getElementById('conf'),cols=['#F4EFE6','#B2CDD1','#1E1E1E'];
+  for(var j=0;j<40;j++){var c=document.createElement('div');c.className='conf';c.style.left=Math.random()*100+'%';c.style.background=cols[j%3];c.style.animationDelay=(Math.random()*3)+'s';c.style.animationDuration=(2.5+Math.random()*2)+'s';cf.appendChild(c)}
+  var words=['right.','classic.','yours.','special.','simple.'],wi=0,rot=document.getElementById('rot');
+  setInterval(function(){wi=(wi+1)%words.length;rot.style.opacity=0;setTimeout(function(){rot.textContent=words[wi];rot.style.opacity=1},200)},1600);
+  function show(n){
+    if(busy||n<0||n>=sl.length||n===i)return;busy=true;
+    var w=document.getElementById('wipe');w.classList.remove('go');void w.offsetWidth;w.classList.add('go');
+    setTimeout(function(){
+      sl[i].classList.remove('on');sl[i].querySelectorAll('video').forEach(function(v){v.pause()});
+      i=n;sl[i].classList.add('on');
+      sl[i].querySelectorAll('video').forEach(function(v){v.currentTime=0;v.play().catch(function(){})});
+      upd();
+    },430);
+    setTimeout(function(){busy=false},900);
+  }
+  function upd(){
+    document.getElementById('prog').style.width=((i+1)/sl.length*100)+'%';
+    [].forEach.call(h.children,function(d,x){d.className=x===i?'a':''});
+    var nx=sl[i].dataset.next,b=document.getElementById('nextbtn');
+    b.style.display=nx?'flex':'none';document.getElementById('nt').textContent='NEXT: '+nx;
+  }
+  document.getElementById('nextbtn').onclick=function(){show(i+1)};
+  addEventListener('keydown',function(e){
+    if(e.key==='ArrowRight'||e.key===' '||e.key==='Enter')show(i+1);
+    if(e.key==='ArrowLeft')show(i-1);
+  });
+  st.addEventListener('click',function(e){if(e.target.closest('#nextbtn'))return;var r=st.getBoundingClientRect();(e.clientX-r.left<r.width*.25)?show(i-1):show(i+1)});
+  upd();
+  var q=location.search.match(/slide=(\d+)/);if(q){sl[0].classList.remove('on');i=+q[1]-1;sl[i].classList.add('on');upd()}
+})();
+</script>
+</body>
+</html>
