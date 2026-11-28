@@ -10,8 +10,10 @@
 :root{--red:#C41F27;--red-deep:#8F1219;--ice:#B2CDD1;--cream:#F4EFE6;--ink:#1E1E1E}
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{height:100%;background:#0f0f0f;overflow:hidden;font-family:"Inter",Arial,sans-serif;color:var(--cream)}
-#wrap{position:fixed;inset:0;display:grid;place-items:center}
-#stage{position:relative;width:1280px;height:720px;transform-origin:center;overflow:hidden;background:var(--red);flex:none}
+#wrap{position:fixed;inset:0;overflow:hidden}
+#hint{display:none;position:fixed;left:0;right:0;bottom:14%;z-index:99;text-align:center;font:700 12px "Inter",Arial,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#F4EFE6;opacity:.9;padding:0 20px}
+@media (orientation:portrait){#hint{display:block}}
+#stage{position:absolute;left:50%;top:50%;margin:-360px 0 0 -640px;width:1280px;height:720px;transform-origin:center;overflow:hidden;background:var(--red)}
 /* film grain: visible but low opacity */
 .slide::before{content:"";position:absolute;inset:0;background:url("noise.png") repeat;background-size:256px 256px;opacity:.30;mix-blend-mode:overlay;pointer-events:none;z-index:0}
 .anton{font-family:"Anton",Impact,sans-serif;font-weight:400;text-transform:uppercase}
@@ -117,7 +119,7 @@ h2.big{position:absolute;left:70px;top:100px;font-size:84px;line-height:1;white-
 </style>
 </head>
 <body>
-<div id="wrap"><div id="stage">
+<div id="wrap"><div id="hint">↻ rotate your phone for the best view</div><div id="stage">
   <div id="prog"></div>
   <div id="wipe"></div>
 
